@@ -30,6 +30,15 @@ export function Header() {
         </div>
 
         <div className="hidden items-center gap-4 md:flex">
+          <div className="flex items-center gap-2">
+            <Button size="sm" asChild variant="outline">
+              <Link href="/week-view">Week View</Link>
+            </Button>
+            <Button size="sm" asChild variant="outline">
+              <Link href="/vehicle-assignment">Vehicle Assignment</Link>
+            </Button>
+          </div>
+          
           <Link
             href="https://github.com/lramos33/big-calendar"
             target="_blank"

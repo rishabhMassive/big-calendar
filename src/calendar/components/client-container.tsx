@@ -9,6 +9,7 @@ import { DndProviderWrapper } from "@/calendar/components/dnd/dnd-provider";
 
 import { CalendarHeader } from "@/calendar/components/header/calendar-header";
 import { CalendarWeekView } from "@/calendar/components/week-and-day-view/calendar-week-view";
+import { VehicleAssignmentWeekView } from "@/calendar/components/week-and-day-view/vehicle-assignment-week-view";
 
 import type { TCalendarView } from "@/calendar/types";
 
@@ -56,9 +57,13 @@ export function ClientContainer({ view }: IProps) {
     <div className="overflow-hidden rounded-xl border">
       <CalendarHeader view={view} events={filteredEvents} />
 
-      <DndProviderWrapper>
-        <CalendarWeekView singleDayEvents={singleDayEvents} multiDayEvents={multiDayEvents} />
-      </DndProviderWrapper>
+      {view === "vehicle-assignment" ? (
+        <VehicleAssignmentWeekView />
+      ) : (
+        <DndProviderWrapper>
+          <CalendarWeekView singleDayEvents={singleDayEvents} multiDayEvents={multiDayEvents} />
+        </DndProviderWrapper>
+      )}
     </div>
   );
 }

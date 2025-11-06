@@ -1,4 +1,4 @@
-export type TCalendarView = "week";
+export type TCalendarView = "week" | "vehicle-assignment";
 export type TEventColor = "blue" | "green" | "red" | "yellow" | "purple" | "orange" | "gray";
 export type TBadgeVariant = "dot" | "colored" | "mixed";
 export type TWorkingHours = { [key: number]: { from: number; to: number } };

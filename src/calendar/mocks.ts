@@ -1,5 +1,5 @@
 import type { TEventColor } from "@/calendar/types";
-import type { IEvent, IUser } from "@/calendar/interfaces";
+import type { IEvent, IUser, IVehicle, IVehicleAssignment } from "@/calendar/interfaces";
 
 // ================================== //
 
@@ -23,6 +23,125 @@ export const USERS_MOCK: IUser[] = [
     id: "a7aff6bd-a50a-4d6a-ab57-76f76bb27cf5",
     name: "Robert Smith",
     picturePath: null,
+  },
+  {
+    id: "krish-kumar-id",
+    name: "Krish Kumar",
+    picturePath: null,
+  },
+  {
+    id: "rahul-mehra-id", 
+    name: "Rahul Mehra",
+    picturePath: null,
+  },
+];
+
+export const VEHICLES_MOCK: IVehicle[] = [
+  {
+    id: "up-64-z-3003",
+    plateNumber: "UP 64 Z 3003",
+    model: "Nissan Leaf ev1, XLS",
+    type: "non-rental",
+  },
+  {
+    id: "dl-01-z-0223",
+    plateNumber: "DL 01 Z 0223", 
+    model: "Hyundai Kona Electric",
+    type: "rental",
+  },
+  {
+    id: "hr-01-z-0323",
+    plateNumber: "HR 01 Z 0323",
+    model: "Nissan Leaf ev1, XLS", 
+    type: "rental",
+  },
+  {
+    id: "up-64-z-3003-2",
+    plateNumber: "UP 64 Z 3003",
+    model: "Nissan Leaf ev1, XLS",
+    type: "rental", 
+  },
+];
+
+export const VEHICLE_ASSIGNMENTS_MOCK: IVehicleAssignment[] = [
+  // UP 64 Z 3003 assignments (matches your screenshot - Krish Kumar on Monday)
+  {
+    id: 1,
+    vehicleId: "up-64-z-3003",
+    userId: "krish-kumar-id", 
+    startDate: "2025-11-03T09:00:00.000Z", // Monday 
+    endDate: "2025-11-03T17:00:00.000Z",
+    assignmentId: "ASGID23678",
+    type: "non-rental",
+  },
+  
+  // DL 01 Z 0223 assignments (matches your screenshot)
+  {
+    id: 2,
+    vehicleId: "dl-01-z-0223",
+    userId: "krish-kumar-id",
+    startDate: "2025-11-04T08:30:00.000Z", // Tuesday
+    endDate: "2025-11-04T16:30:00.000Z",
+    assignmentId: "ASGID23678",
+    type: "rental",
+  },
+  {
+    id: 3,
+    vehicleId: "dl-01-z-0223",
+    userId: "krish-kumar-id",
+    startDate: "2025-11-06T10:00:00.000Z", // Thursday
+    endDate: "2025-11-06T18:00:00.000Z", 
+    assignmentId: "ASGID23678",
+    type: "rental",
+  },
+  {
+    id: 4,
+    vehicleId: "dl-01-z-0223",
+    userId: "rahul-mehra-id",
+    startDate: "2025-11-07T08:00:00.000Z", // Friday
+    endDate: "2025-11-07T16:00:00.000Z",
+    assignmentId: "ASGID23678",
+    type: "rental",
+  },
+
+  // HR 01 Z 0323 assignments
+  {
+    id: 5,
+    vehicleId: "hr-01-z-0323",
+    userId: "rahul-mehra-id",
+    startDate: "2025-11-03T14:00:00.000Z", // Monday afternoon
+    endDate: "2025-11-03T22:00:00.000Z",
+    assignmentId: "ASGID23678",
+    type: "rental",
+  },
+  {
+    id: 6,
+    vehicleId: "hr-01-z-0323", 
+    userId: "krish-kumar-id",
+    startDate: "2025-11-05T09:00:00.000Z", // Wednesday 
+    endDate: "2025-11-05T17:00:00.000Z",
+    assignmentId: "ASGID23678",
+    type: "rental",
+  },
+
+  // UP 64 Z 3003 (second one) assignments  
+  {
+    id: 7,
+    vehicleId: "up-64-z-3003-2",
+    userId: "rahul-mehra-id", 
+    startDate: "2025-11-05T10:00:00.000Z", // Wednesday
+    endDate: "2025-11-05T18:00:00.000Z", 
+    assignmentId: "ASGID23678",
+    type: "rental",
+  },
+  {
+    id: 8,
+    vehicleId: "up-64-z-3003-2",
+    userId: "krish-kumar-id",
+    startDate: "2025-11-08T08:00:00.000Z", // Saturday
+    endDate: "2025-11-08T16:00:00.000Z",
+    assignmentId: "ASGID23678", 
+    type: "rental",
   },
 ];
 
