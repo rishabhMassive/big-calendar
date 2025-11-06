@@ -15,9 +15,3 @@ export interface IEvent {
   description: string;
   user: IUser;
 }
-
-export interface ICalendarCell {
-  day: number;
-  currentMonth: boolean;
-  date: Date;
-}

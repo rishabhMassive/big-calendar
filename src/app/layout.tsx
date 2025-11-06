@@ -19,9 +19,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Big Calendar by lramos33",
+  title: "Big Calendar Week View",
   description:
-    "A feature-rich calendar application built with Next.js, TypeScript, and Tailwind CSS. This project provides a modern, responsive interface for managing events and schedules with multiple viewing options.",
+    "A specialized week view calendar component built with Next.js, TypeScript, and Tailwind CSS. Provides a focused, feature-rich week view calendar for managing events and schedules.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

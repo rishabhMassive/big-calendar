@@ -1,6 +1,6 @@
-# Big Calendar
+# Big Calendar Week View
 
-A feature-rich calendar application built with Next.js, TypeScript, and Tailwind CSS. This project provides a modern, responsive interface for managing events and schedules with multiple viewing options.
+A specialized week view calendar component extracted from the Big Calendar project. This package provides a focused, feature-rich week view calendar built with Next.js, TypeScript, and Tailwind CSS.
 
 <p align="center">
   <a href="https://www.buymeacoffee.com/lramos33" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
@@ -9,23 +9,16 @@ A feature-rich calendar application built with Next.js, TypeScript, and Tailwind
 ## Preview
 
 ![image](public/preview_1.png)
-![image](public/preview_2.png)
-![image](public/preview_3.png)
-![image](public/preview_4.png)
-![image](public/preview_5.png)
 
 ## Features
 
-- 📅 Multiple calendar views:
+- 📅 **Week View Calendar:**
+  - Detailed time slots with 15-minute precision
+  - Multi-day event support
+  - Working hours visualization
+  - Customizable visible hours range
 
-  - Agenda view
-  - Year view
-  - Month view
-  - Week view with detailed time slots
-  - Day view with hourly breakdown
-
-- 🎨 Event customization:
-
+- 🎨 **Event Customization:**
   - Multiple color options for events
   - Three badge display variants (dot, colored and mixed)
   - Support for single and multi-day events
@@ -97,7 +90,41 @@ or
 npm run turbo
 ```
 
-4. Open your browser and navigate to `http://localhost:3000` to view the application.
+4. Open your browser and navigate to `http://localhost:3000` to view the week calendar.
+
+## Usage as a Component
+
+You can use the `BigCalendarWeekView` component in your own projects:
+
+```tsx
+import { BigCalendarWeekView } from '@/components/BigCalendarWeekView';
+
+const events = [
+  {
+    id: 1,
+    startDate: "2025-11-10T09:00:00.000Z",
+    endDate: "2025-11-10T10:30:00.000Z", 
+    title: "Team Meeting",
+    color: "blue",
+    description: "Weekly team sync",
+    user: { id: "1", name: "John Doe", picturePath: null }
+  }
+];
+
+const users = [
+  { id: "1", name: "John Doe", picturePath: null }
+];
+
+function MyApp() {
+  return (
+    <BigCalendarWeekView 
+      events={events}
+      users={users}
+      className="w-full h-screen"
+    />
+  );
+}
+```
 
 ## Project structure
 

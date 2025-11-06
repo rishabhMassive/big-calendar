@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { parseISO, startOfDay, startOfWeek, endOfWeek, addDays, differenceInDays, isBefore, isAfter } from "date-fns";
 
-import { MonthEventBadge } from "@/calendar/components/month-view/month-event-badge";
+import { WeekEventBadge } from "@/calendar/components/week-and-day-view/week-event-badge";
 
 import type { IEvent } from "@/calendar/interfaces";
 
@@ -102,7 +102,7 @@ export function WeekViewMultiDayEventsRow({ selectedDate, multiDayEvents }: IPro
                 position = "middle";
               }
 
-              return <MonthEventBadge key={`${event.id}-${dayIndex}`} event={event} cellDate={startOfDay(day)} position={position} />;
+              return <WeekEventBadge key={`${event.id}-${dayIndex}`} event={event} cellDate={startOfDay(day)} position={position} />;
             })}
           </div>
         ))}
